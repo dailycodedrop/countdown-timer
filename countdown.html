@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Styled Countdown Timer</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      font-family: Arial, sans-serif;
+    }
+
+    #countdown {
+      font-size: 60px;
+      font-weight: bold;
+      color: #fff;
+      background: #e53935;
+      padding: 20px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(229, 57, 53, 0.7);
+      text-align: center;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="countdown"></div>
+
+  <script>
+    let count = 10; // start from 10 seconds
+
+    let timer = setInterval(() => {
+      document.getElementById("countdown").innerText = count;
+      count--;
+
+      if (count < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerText = "Time's up!";
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
